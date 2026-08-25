@@ -1,0 +1,36 @@
+@if (loading) {
+  <div class="spinner-wrap">
+    <div class="spinner-border text-caramel" role="status">
+      <span class="visually-hidden">Loading products…</span>
+    </div>
+  </div>
+} @else if (error) {
+  <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <div>{{ error }}</div>
+  </div>
+} @else if (products.length === 0) {
+  <div class="alert alert-info d-flex align-items-center gap-2" role="alert">
+    <i class="bi bi-info-circle-fill"></i>
+    <div>{{ emptyMessage }}</div>
+  </div>
+} @else {
+  <div class="row g-4">
+    @for (product of products; track product.id) {
+      <div class="col-6 col-md-4 col-lg-3">
+        <app-product-card
+          [product]="product"
+          [featured]="product.rating.rate >= 4.5"
+          (addToCart)="addToCart.emit($event)"
+          (viewDetails)="onView($event)">
+        </app-product-card>
+      </div>
+    }
+  </div>
+}
+
+<app-product-modal
+  [product]="selectedProduct"
+  (close)="onCloseModal()"
+  (addToCart)="onModalAdd($event)">
+</app-product-modal>

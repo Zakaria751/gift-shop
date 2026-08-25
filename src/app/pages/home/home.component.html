@@ -1,0 +1,109 @@
+<!-- Hero -->
+<section class="gs-hero py-5">
+  <div class="container py-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <h1 class="display-5 fw-bold mb-3">Thoughtful gifts, <span class="text-caramel">beautifully wrapped.</span></h1>
+        <p class="lead text-muted">Wrapped &amp; Co. curates gifts for every occasion — from cozy essentials to
+          statement pieces. Browse our collection and find something they'll actually love.</p>
+        <div class="d-flex gap-2">
+          <a routerLink="/products" class="btn btn-primary btn-lg">
+            <i class="bi bi-shop me-1"></i> Shop Now
+          </a>
+          <a routerLink="/categories" class="btn btn-outline-dark btn-lg">Browse Categories</a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <i class="bi bi-gift-fill" style="font-size: 12rem; color: var(--gs-caramel); opacity: .85;"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why shop with us -->
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <app-info-card icon="bi-truck" title="Fast Delivery" text="Orders ship within 24 hours, gift-wrapped on request."></app-info-card>
+    </div>
+    <div class="col-md-4">
+      <app-info-card icon="bi-shield-check" title="Secure Checkout" text="Your details and payments are always protected."></app-info-card>
+    </div>
+    <div class="col-md-4">
+      <app-info-card icon="bi-arrow-repeat" title="Easy Returns" text="Not the right fit? Return within 30 days, no questions asked."></app-info-card>
+    </div>
+  </div>
+</section>
+
+<!-- Featured products with pills -->
+<section class="container py-5">
+  <h2 class="section-title">Featured Gifts</h2>
+
+  <ul class="nav nav-pills mb-4">
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'all'" (click)="applyTab('all')">All Gifts</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'top-rated'" (click)="applyTab('top-rated')">Top Rated</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'new'" (click)="applyTab('new')">New Arrivals</button>
+    </li>
+  </ul>
+
+  <app-product-list
+    [products]="displayedProducts"
+    [loading]="loading"
+    [error]="error"
+    emptyMessage="No products in this tab yet."
+    (addToCart)="onAddToCart($event)">
+  </app-product-list>
+
+  <div class="text-center mt-4">
+    <a routerLink="/products" class="btn btn-outline-dark">View All Products <i class="bi bi-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- FAQ Accordion -->
+<section class="container pb-5">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+
+  <div class="accordion" id="faqAccordion">
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+          Do you offer gift wrapping?
+        </button>
+      </h2>
+      <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Yes! Select gift wrapping at checkout and we'll wrap your order in our signature packaging at no extra cost.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+          How long does shipping take?
+        </button>
+      </h2>
+      <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Most orders arrive within 3–5 business days. You'll receive a tracking link as soon as your order ships.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+          What is your return policy?
+        </button>
+      </h2>
+      <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Items can be returned within 30 days of delivery in their original condition for a full refund.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

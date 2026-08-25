@@ -1,0 +1,42 @@
+<div class="card h-100 border-0 shadow-sm" [class.border]="featured" [class.border-2]="featured"
+     [class.border-warning]="featured">
+  <div class="position-relative bg-white p-3" style="height: 200px;">
+    <img [src]="product.image" [alt]="product.title" class="w-100 h-100" style="object-fit: contain;">
+    @if (featured) {
+      <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2">
+        <i class="bi bi-star-fill"></i> Featured
+      </span>
+    }
+    <span class="badge bg-taupe text-dark position-absolute top-0 end-0 m-2 text-capitalize">
+      {{ product.category }}
+    </span>
+  </div>
+
+  <div class="card-body d-flex flex-column">
+    <h6 class="card-title mb-1">{{ truncate(product.title, 48) }}</h6>
+
+    <div class="mb-2" aria-label="rating">
+      @for (s of stars.filled; track $index) {
+        <i class="bi bi-star-fill text-caramel"></i>
+      }
+      @for (s of stars.empty; track $index) {
+        <i class="bi bi-star text-caramel"></i>
+      }
+      <small class="text-muted ms-1">({{ product.rating.count }})</small>
+    </div>
+
+    <p class="card-text text-muted small flex-grow-1">{{ truncate(product.description, 70) }}</p>
+
+    <div class="d-flex align-items-center justify-content-between mt-2">
+      <span class="fw-bold fs-5">{{ product.price | currency }}</span>
+      <div class="btn-group">
+        <button type="button" class="btn btn-outline-dark btn-sm" (click)="onViewDetails()">
+          <i class="bi bi-eye"></i>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" (click)="onAddToCart()">
+          <i class="bi bi-cart-plus"></i> Add
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

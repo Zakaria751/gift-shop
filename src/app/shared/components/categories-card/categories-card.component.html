@@ -1,0 +1,10 @@
+<div class="card h-100 text-center border-0 shadow-sm cursor-pointer" [class.border]="active"
+     [class.border-2]="active" [class.border-primary]="active" (click)="onSelect()">
+  <div class="card-body py-4">
+    <i class="bi {{ icon }} display-6 text-caramel"></i>
+    <h6 class="mt-3 mb-0 text-capitalize">{{ titleCase(category) }}</h6>
+    @if (active) {
+      <span class="badge bg-primary mt-2">Selected</span>
+    }
+  </div>
+</div>

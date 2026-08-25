@@ -1,0 +1,100 @@
+// ==========================================================================
+// Gift Shop — Global Styles
+// Custom color palette (from brief):
+// #F9F8F6  rgb(249,248,246)  — cream / page background
+// #EFE9E3  rgb(239,233,227)  — soft sand / section background
+// #D9CFC7  rgb(217,207,199)  — warm taupe / borders, muted accents
+// #C9B59C  rgb(201,181,156)  — caramel / primary brand accent
+// ==========================================================================
+
+// ---- 1. Override Bootstrap SCSS variables BEFORE importing Bootstrap ----
+$cream:    #F9F8F6;
+$sand:     #EFE9E3;
+$taupe:    #D9CFC7;
+$caramel:  #C9B59C;
+$ink:      #3E362F; // dark warm neutral for text, derived for contrast (not part of brief palette)
+
+$primary:       $caramel;
+$secondary:     $taupe;
+$light:         $cream;
+$dark:          $ink;
+$body-bg:       $cream;
+$body-color:    $ink;
+
+$font-family-sans-serif: 'Poppins', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+$border-radius:          0.75rem;
+$border-radius-sm:       0.5rem;
+$border-radius-lg:       1rem;
+
+$card-border-color:      $taupe;
+$navbar-light-color:     $ink;
+
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+// ---- 2. App-wide custom styles ----
+:root {
+  --gs-cream: #{$cream};
+  --gs-sand: #{$sand};
+  --gs-taupe: #{$taupe};
+  --gs-caramel: #{$caramel};
+  --gs-ink: #{$ink};
+}
+
+body {
+  background-color: var(--gs-cream);
+  color: var(--gs-ink);
+}
+
+.bg-sand { background-color: var(--gs-sand) !important; }
+.bg-taupe { background-color: var(--gs-taupe) !important; }
+.text-caramel { color: var(--gs-caramel) !important; }
+
+.btn-primary {
+  color: #fff;
+  &:hover, &:focus { filter: brightness(0.92); }
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.card {
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 .75rem 1.5rem rgba(62, 54, 47, 0.12);
+}
+
+.section-title {
+  position: relative;
+  padding-bottom: .5rem;
+  margin-bottom: 1.5rem;
+}
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 60px; height: 3px;
+  background: var(--gs-caramel);
+  border-radius: 2px;
+}
+
+.gs-hero {
+  background: linear-gradient(135deg, var(--gs-sand) 0%, var(--gs-cream) 100%);
+  border-bottom: 1px solid var(--gs-taupe);
+}
+
+.toast-container { z-index: 1080; }
+
+.cursor-pointer { cursor: pointer; }
+
+.spinner-wrap {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

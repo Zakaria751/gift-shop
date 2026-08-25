@@ -1,0 +1,19 @@
+@if (loading) {
+  <div class="spinner-wrap">
+    <div class="spinner-border text-caramel" role="status">
+      <span class="visually-hidden">Loading categories…</span>
+    </div>
+  </div>
+} @else {
+  <div class="row g-3">
+    @for (category of categories; track category) {
+      <div class="col-6 col-md-3">
+        <app-categories-card
+          [category]="category"
+          [active]="category === activeCategory"
+          (select)="select.emit($event)">
+        </app-categories-card>
+      </div>
+    }
+  </div>
+}

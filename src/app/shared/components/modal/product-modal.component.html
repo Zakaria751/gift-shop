@@ -1,0 +1,39 @@
+@if (product) {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background: rgba(62,54,47,0.5);">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-sand">
+          <h5 class="modal-title">{{ product.title }}</h5>
+          <button type="button" class="btn-close" (click)="onClose()" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-5 text-center">
+              <img [src]="product.image" [alt]="product.title" class="img-fluid" style="max-height: 260px;">
+            </div>
+            <div class="col-md-7">
+              <span class="badge bg-taupe text-dark text-capitalize mb-2">{{ product.category }}</span>
+              <div class="mb-2">
+                @for (s of stars.filled; track $index) {
+                  <i class="bi bi-star-fill text-caramel"></i>
+                }
+                @for (s of stars.empty; track $index) {
+                  <i class="bi bi-star text-caramel"></i>
+                }
+                <small class="text-muted ms-1">({{ product.rating.count }} reviews)</small>
+              </div>
+              <p class="text-muted">{{ product.description }}</p>
+              <h4 class="fw-bold">{{ product.price | currency }}</h4>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" (click)="onClose()">Close</button>
+          <button type="button" class="btn btn-primary" (click)="onAdd()">
+            <i class="bi bi-cart-plus me-1"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
