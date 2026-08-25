@@ -1,0 +1,1 @@
+var t={production:!1,productsApiBaseUrl:"https://fakestoreapi.com",authApiBaseUrl:"https://jsonplaceholder.typicode.com",tokenStorageKey:"gift_shop_auth_token",userStorageKey:"gift_shop_auth_user"};export{t as a};
